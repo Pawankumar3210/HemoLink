@@ -7,4 +7,3 @@
   .app-topbar { display: none; }
 }
 .reveal { opacity: 1 !important; transform: none !important; }
-main, .app-shell { animation: none !important; }

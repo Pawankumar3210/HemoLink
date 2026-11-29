@@ -150,31 +150,10 @@
     }
   });
 
-  // Route-aware page transitions.
-  if (motion) {
-    document.addEventListener("click", function (event) {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) { return; }
-      var a = event.target.closest("a[href]");
-      if (!a) { return; }
-      if (a.target && a.target !== "_self") { return; }
-      if (a.hasAttribute("download")) { return; }
-      var href = a.getAttribute("href") || "";
-      if (href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) { return; }
-      if (a.closest("[data-confirm]")) { return; }
-      var url;
-      try { url = new URL(a.href, window.location.href); } catch (e) { return; }
-      if (url.origin !== window.location.origin) { return; }
-      if (url.pathname === window.location.pathname && url.search === window.location.search && url.hash) { return; }
-      event.preventDefault();
-      a.classList.add("is-navigating");
-      document.body.classList.add("is-leaving");
-      setTimeout(function () { window.location.href = url.href; }, 170);
-    });
-    window.addEventListener("pageshow", function () {
-      document.body.classList.remove("is-leaving");
-      document.querySelectorAll(".is-navigating").forEach(function (el) { el.classList.remove("is-navigating"); });
-    });
-  }
+  window.addEventListener("pageshow", function () {
+    document.body.classList.remove("is-leaving");
+    document.querySelectorAll(".is-navigating").forEach(function (el) { el.classList.remove("is-navigating"); });
+  });
 
   // Show/hide password.
   document.querySelectorAll("[data-toggle-password]").forEach(function (box) {

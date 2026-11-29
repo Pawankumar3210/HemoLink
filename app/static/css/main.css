@@ -44,10 +44,7 @@ body {
 }
 img, svg { max-width: 100%; }
 img { height: auto; }
-@keyframes page-fade { from { opacity: 0.01; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-@keyframes page-leave { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(3px); } }
-main, .app-shell { animation: page-fade 420ms var(--ease-out) both; }
-body.is-leaving main, body.is-leaving .app-shell { animation: page-leave 150ms var(--ease-soft) both; }
+
 h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.5em; color: var(--ink); }
 h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 4.5vw, 3.1rem); letter-spacing: -0.01em; }
 h2 { font-size: 1.5rem; font-weight: 650; }
@@ -265,7 +262,7 @@ a.page-link:hover { background: var(--mist); border-color: #c9ced4; transform: t
   .notice { flex-direction: column; }
   .notice-actions { justify-content: flex-start; }
 }
-.reveal { opacity: 0; transform: translateY(20px); transition: opacity var(--motion-slow) var(--ease-out), transform var(--motion-slow) var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
+.reveal { opacity: 1; transform: translateY(12px); transition: opacity var(--motion-slow) var(--ease-out), transform var(--motion-slow) var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
 @media (prefers-reduced-motion: reduce) {
